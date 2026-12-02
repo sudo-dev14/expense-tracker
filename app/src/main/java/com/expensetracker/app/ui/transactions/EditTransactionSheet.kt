@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -80,6 +79,7 @@ import com.expensetracker.app.ui.NEW_TRANSACTION
 import com.expensetracker.app.ui.displayName
 import com.expensetracker.app.ui.components.MerchantAvatar
 import com.expensetracker.app.ui.components.formatDateTime
+import com.expensetracker.app.ui.theme.Corners
 import com.expensetracker.app.ui.theme.PrimaryButtonHeight
 import com.expensetracker.core.model.Category
 import com.expensetracker.core.model.TransactionType
@@ -296,7 +296,7 @@ fun EditTransactionSheet(container: AppContainer, transactionId: Long, onDismiss
                             selected = state.category == c,
                             onClick = { vm.update { it.copy(category = c) } },
                             label = { Text(c.displayName()) },
-                            shape = RoundedCornerShape(18.dp),
+                            shape = Corners.Chip,
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = MaterialTheme.colorScheme.primary,
                                 selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
@@ -312,7 +312,7 @@ fun EditTransactionSheet(container: AppContainer, transactionId: Long, onDismiss
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
+                        .clip(Corners.Field)
                         .background(MaterialTheme.colorScheme.primaryContainer)
                         .clickable { vm.update { it.copy(applyToMerchant = !it.applyToMerchant) } }
                         .padding(end = 14.dp, top = 4.dp, bottom = 4.dp),
@@ -359,7 +359,7 @@ fun EditTransactionSheet(container: AppContainer, transactionId: Long, onDismiss
                 Column(
                     Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
+                        .clip(Corners.Field)
                         .background(MaterialTheme.colorScheme.surfaceVariant)
                         .clickable { showSms = !showSms }
                         .padding(14.dp),
@@ -433,7 +433,7 @@ fun EditTransactionSheet(container: AppContainer, transactionId: Long, onDismiss
 private fun InfoBox(label: String, value: String, modifier: Modifier = Modifier) {
     Column(
         modifier
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(14.dp))
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, Corners.Field)
             .padding(horizontal = 14.dp, vertical = 10.dp),
     ) {
         Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

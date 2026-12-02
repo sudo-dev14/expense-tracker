@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
@@ -68,6 +67,7 @@ import com.expensetracker.app.ui.components.FULL_DATE
 import com.expensetracker.app.ui.components.MerchantAvatar
 import com.expensetracker.app.ui.components.SectionLabel
 import com.expensetracker.app.ui.components.toLocalDate
+import com.expensetracker.app.ui.theme.Corners
 import com.expensetracker.app.ui.theme.PrimaryButtonHeight
 import com.expensetracker.app.ui.theme.OnboardingTitle
 import com.expensetracker.core.format.Money
@@ -258,7 +258,7 @@ private fun Quality(icon: ImageVector, title: String, body: String) {
     Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(
             contentAlignment = Alignment.Center,
-            modifier = Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.primaryContainer),
+            modifier = Modifier.size(40.dp).clip(Corners.Small).background(MaterialTheme.colorScheme.primaryContainer),
         ) {
             Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
         }
@@ -297,7 +297,7 @@ private fun ImportProgress(container: AppContainer, onContinue: () -> Unit) {
         Spacer(Modifier.height(28.dp))
         LinearProgressIndicator(
             progress = { state.progress },
-            modifier = Modifier.fillMaxWidth().height(10.dp).clip(RoundedCornerShape(5.dp)),
+            modifier = Modifier.fillMaxWidth().height(10.dp).clip(Corners.Progress),
             trackColor = MaterialTheme.colorScheme.outlineVariant,
         )
         Spacer(Modifier.height(10.dp))
@@ -348,9 +348,9 @@ private fun ImportProgress(container: AppContainer, onContinue: () -> Unit) {
 private fun StatTile(value: String, label: String, modifier: Modifier, highlight: Boolean = false) {
     Column(
         modifier
-            .clip(RoundedCornerShape(16.dp))
+            .clip(Corners.Medium)
             .background(MaterialTheme.colorScheme.surface)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(16.dp))
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, Corners.Medium)
             .padding(16.dp),
     ) {
         Text(

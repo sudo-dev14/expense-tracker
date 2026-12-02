@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Add
@@ -68,6 +67,9 @@ import com.expensetracker.app.data.accountLabel
 import com.expensetracker.app.data.categoryEnum
 import com.expensetracker.app.ui.displayName
 import com.expensetracker.app.ui.merchantName
+import com.expensetracker.app.ui.theme.Corners
+import com.expensetracker.app.ui.theme.Sizes
+import com.expensetracker.app.ui.theme.Space
 import com.expensetracker.core.analytics.Bucket
 import com.expensetracker.core.analytics.DateRange
 import com.expensetracker.core.analytics.RangePreset
@@ -110,19 +112,19 @@ fun OfflineBadge(onClick: (() -> Unit)? = null) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
-            .then(if (onClick != null) Modifier.heightIn(min = 48.dp).clickable(onClick = onClick) else Modifier)
+            .then(if (onClick != null) Modifier.heightIn(min = Sizes.Touch).clickable(onClick = onClick) else Modifier)
             .semantics(mergeDescendants = true) { contentDescription = badgeDescription },
     ) {
         Surface(
-            shape = RoundedCornerShape(16.dp),
+            shape = Corners.Medium,
             color = MaterialTheme.colorScheme.primaryContainer,
             contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-            modifier = Modifier.height(32.dp),
+            modifier = Modifier.height(Sizes.Badge),
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(horizontal = 12.dp),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                modifier = Modifier.padding(horizontal = Space.S12),
+                horizontalArrangement = Arrangement.spacedBy(Space.S6),
             ) {
                 Icon(Icons.Outlined.Lock, contentDescription = null, modifier = Modifier.size(14.dp))
                 Text(stringResource(R.string.comp_offline), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
@@ -142,7 +144,7 @@ fun AddExpenseFab(onClick: () -> Unit, contentDescription: String, modifier: Mod
         containerColor = MaterialTheme.colorScheme.primary,
         contentColor = MaterialTheme.colorScheme.onPrimary,
         shape = MaterialTheme.shapes.large,
-        modifier = modifier.padding(20.dp),
+        modifier = modifier.padding(Space.S20),
     ) { Icon(Icons.Outlined.Add, contentDescription = contentDescription) }
 }
 
@@ -158,7 +160,7 @@ fun AddExpenseFab(onClick: () -> Unit, contentDescription: String, modifier: Mod
 fun BackBar(title: String, onBack: () -> Unit, trailing: @Composable RowScope.() -> Unit = {}) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 8.dp),
+        modifier = Modifier.fillMaxWidth().height(Sizes.TopBar).padding(horizontal = Space.S8),
     ) {
         IconButton(onClick = onBack) {
             Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.action_back))
@@ -177,7 +179,7 @@ fun ScreenHeader(title: String, onBadgeClick: (() -> Unit)? = null) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 20.dp, vertical = 12.dp),
+            .padding(horizontal = Space.S20, vertical = Space.S12),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
@@ -207,13 +209,13 @@ fun SectionLabel(text: String, modifier: Modifier = Modifier, isHeading: Boolean
 }
 
 @Composable
-fun AppCard(modifier: Modifier = Modifier, padding: Dp = 18.dp, content: @Composable () -> Unit) {
+fun AppCard(modifier: Modifier = Modifier, padding: Dp = Space.S18, content: @Composable () -> Unit) {
     Box(
         modifier = modifier
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.large)
             .background(MaterialTheme.colorScheme.surface)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large)
+            .border(Sizes.Hairline, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large)
             .padding(padding),
     ) { content() }
 }
@@ -226,10 +228,10 @@ fun RangeChips(
     customRange: DateRange?,
     onSelect: (RangePreset) -> Unit,
     onCustomRange: (DateRange) -> Unit,
-    contentPadding: PaddingValues = PaddingValues(horizontal = 20.dp),
+    contentPadding: PaddingValues = PaddingValues(horizontal = Space.S20),
 ) {
     var showPicker by remember { mutableStateOf(false) }
-    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = contentPadding) {
+    LazyRow(horizontalArrangement = Arrangement.spacedBy(Space.S8), contentPadding = contentPadding) {
         items(RangePreset.entries) { preset ->
             val label = if (preset == RangePreset.CUSTOM && selected == RangePreset.CUSTOM && customRange != null) {
                 stringResource(R.string.comp_custom_range, customRange.start.format(SHORT_DATE), customRange.endInclusive.format(SHORT_DATE))
@@ -238,7 +240,7 @@ fun RangeChips(
                 selected = preset == selected,
                 onClick = { if (preset == RangePreset.CUSTOM) showPicker = true else onSelect(preset) },
                 label = { Text(label) },
-                shape = RoundedCornerShape(18.dp),
+                shape = Corners.Chip,
                 colors = FilterChipDefaults.filterChipColors(
                     selectedContainerColor = MaterialTheme.colorScheme.primary,
                     selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
@@ -276,7 +278,7 @@ private fun Long.utcToLocalDate() = Instant.ofEpochMilli(this).atZone(ZoneOffset
 
 /** Rounded square with the merchant's initials, tinted by category. */
 @Composable
-fun MerchantAvatar(name: String, category: Category, size: Dp = 40.dp) {
+fun MerchantAvatar(name: String, category: Category, size: Dp = Sizes.Avatar) {
     val initials = name.split(' ', '.', '-').filter { it.isNotBlank() }.take(2)
         .joinToString("") { it.first().uppercase() }.ifEmpty { "?" }
         .let { if (it.length == 1 && name.length > 1) name.take(2).uppercase() else it }
@@ -284,7 +286,7 @@ fun MerchantAvatar(name: String, category: Category, size: Dp = 40.dp) {
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .size(size)
-            .clip(RoundedCornerShape(size * 0.32f))
+            .clip(Corners.Avatar)
             .background(category.color.copy(alpha = if (isDark()) 0.28f else 0.14f)),
     ) {
         // Sized in dp-converted-to-sp rather than plain sp, so the glyphs stay inside the fixed
@@ -302,11 +304,11 @@ fun TransactionRow(tx: TransactionEntity, onClick: () -> Unit, modifier: Modifie
     val credit = tx.type == TransactionType.CREDIT
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(Space.S12),
         modifier = modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
-            .padding(horizontal = 20.dp, vertical = 10.dp),
+            .padding(horizontal = Space.S20, vertical = Space.S10),
     ) {
         MerchantAvatar(tx.merchantName(), tx.categoryEnum)
         Column(Modifier.weight(1f)) {
@@ -335,7 +337,7 @@ fun TransactionRow(tx: TransactionEntity, onClick: () -> Unit, modifier: Modifie
 data class DonutSlice(val color: Color, val fraction: Float)
 
 @Composable
-fun DonutChart(slices: List<DonutSlice>, modifier: Modifier = Modifier, strokeWidth: Dp = 18.dp) {
+fun DonutChart(slices: List<DonutSlice>, modifier: Modifier = Modifier, strokeWidth: Dp = Sizes.DonutStroke) {
     val track = MaterialTheme.colorScheme.surfaceVariant
     Canvas(modifier) {
         val stroke = strokeWidth.toPx()
@@ -361,18 +363,18 @@ fun SpendingBars(buckets: List<Bucket>, modifier: Modifier = Modifier) {
     val baseline = MaterialTheme.colorScheme.outlineVariant
     val max = buckets.maxOfOrNull { it.amountMinor } ?: 0L
     Canvas(modifier) {
-        drawLine(baseline, Offset(0f, size.height), Offset(size.width, size.height), strokeWidth = 1.dp.toPx())
+        drawLine(baseline, Offset(0f, size.height), Offset(size.width, size.height), strokeWidth = Sizes.Hairline.toPx())
         if (buckets.isEmpty() || max == 0L) return@Canvas
         val slot = size.width / buckets.size
-        val barWidth = (slot * 0.7f).coerceAtMost(28.dp.toPx())
+        val barWidth = (slot * 0.7f).coerceAtMost(Sizes.BarMax.toPx())
         buckets.forEachIndexed { i, b ->
             if (b.amountMinor == 0L) return@forEachIndexed
-            val h = (b.amountMinor.toFloat() / max * size.height).coerceAtLeast(2.dp.toPx())
+            val h = (b.amountMinor.toFloat() / max * size.height).coerceAtLeast(Space.S2.toPx())
             drawRoundRect(
                 color = if (b.amountMinor == max) peak else bar,
                 topLeft = Offset(i * slot + (slot - barWidth) / 2, size.height - h),
                 size = Size(barWidth, h),
-                cornerRadius = CornerRadius(3.dp.toPx(), 3.dp.toPx()),
+                cornerRadius = CornerRadius(Corners.BarRadius.toPx(), Corners.BarRadius.toPx()),
             )
         }
     }
