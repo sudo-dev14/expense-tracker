@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.ArrowDropDown
@@ -65,6 +64,7 @@ import com.expensetracker.app.ui.components.SectionLabel
 import com.expensetracker.app.ui.components.TransactionRow
 import com.expensetracker.core.format.Money
 import com.expensetracker.core.model.Category
+import com.expensetracker.app.ui.theme.Corners
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
@@ -109,7 +109,7 @@ fun TransactionsScreen(
                         }
                     },
                     singleLine = true,
-                    shape = RoundedCornerShape(24.dp),
+                    shape = Corners.Hero,
                     colors = OutlinedTextFieldDefaults.colors(
                         unfocusedContainerColor = MaterialTheme.colorScheme.surface,
                         focusedContainerColor = MaterialTheme.colorScheme.surface,

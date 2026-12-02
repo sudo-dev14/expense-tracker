@@ -2,12 +2,15 @@ package com.expensetracker.app.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -35,7 +38,9 @@ internal val LightScheme = lightColorScheme(
     secondaryContainer = Color(0xFFEEECE5),
     onSecondaryContainer = Color(0xFF17191A),
     tertiary = Color(0xFFD08A2E),
-    onTertiary = Color.White,
+    // Dark amber ink, not white: white on this amber is 2.85:1, and it carries real text (the
+    // swipe-to-dismiss "Not an expense" label, the review count). This is 5.9:1.
+    onTertiary = Color(0xFF2B1A00),
     tertiaryContainer = Color(0xFFFBEFD9),
     onTertiaryContainer = Color(0xFF6B4000),
     background = Color(0xFFF5F4EF),
@@ -119,15 +124,16 @@ val OnboardingTitle = TextStyle(
 
 /**
  * The corner scale. Cards and the FAB are [large]; buttons are [extraLarge], which at the button
- * heights below is a full pill. Chips keep their own 18dp radius at the call site: they are a
- * different family of control and tracking the button scale would make them look like buttons.
+ * heights below is a full pill. Chips use [Corners.Chip] (18dp): they are a different family of
+ * control and tracking the button scale would make them look like buttons. The other call-site
+ * radii are named in [Corners] (Tokens.kt).
  */
 private val AppShapes = Shapes(
-    extraSmall = RoundedCornerShape(6.dp),
-    small = RoundedCornerShape(12.dp),
-    medium = RoundedCornerShape(16.dp),
-    large = RoundedCornerShape(20.dp),
-    extraLarge = RoundedCornerShape(28.dp),
+    extraSmall = Corners.ExtraSmall,
+    small = Corners.Small,
+    medium = Corners.Medium,
+    large = Corners.Large,
+    extraLarge = Corners.ExtraLarge,
 )
 
 /** Full-width commit actions at the foot of a screen or sheet: Continue, Save, Add, Share. */
@@ -145,13 +151,35 @@ fun ThemeMode.isDarkTheme(): Boolean = when (this) {
     ThemeMode.DARK -> true
 }
 
+/** Colours the design system needs that Material's ColorScheme has no role for. */
+@Immutable
+data class ExtendedColors(
+    /**
+     * "Spent more" on the Summary card, which sits on primaryContainer. Light needs a darker
+     * amber than tertiary to read there (4.7:1); dark can use tertiary as is.
+     */
+    val changeUp: Color,
+)
+
+private val LightExtended = ExtendedColors(changeUp = Color(0xFF975A0E))
+private val DarkExtended = ExtendedColors(changeUp = DarkScheme.tertiary)
+
+private val LocalExtendedColors = staticCompositionLocalOf { LightExtended }
+
+object KharchaTheme {
+    val extendedColors: ExtendedColors
+        @Composable @ReadOnlyComposable get() = LocalExtendedColors.current
+}
+
 @Composable
 fun ExpenseTheme(mode: ThemeMode, content: @Composable () -> Unit) {
     val dark = mode.isDarkTheme()
-    MaterialTheme(
-        colorScheme = if (dark) DarkScheme else LightScheme,
-        typography = AppTypography,
-        shapes = AppShapes,
-        content = content,
-    )
+    CompositionLocalProvider(LocalExtendedColors provides if (dark) DarkExtended else LightExtended) {
+        MaterialTheme(
+            colorScheme = if (dark) DarkScheme else LightScheme,
+            typography = AppTypography,
+            shapes = AppShapes,
+            content = content,
+        )
+    }
 }

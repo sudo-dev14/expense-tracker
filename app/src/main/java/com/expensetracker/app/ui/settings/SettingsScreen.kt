@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
@@ -74,6 +73,7 @@ import com.expensetracker.app.ui.displayName
 import com.expensetracker.app.ui.components.isDark
 import com.expensetracker.app.ui.components.AppCard
 import com.expensetracker.app.ui.components.SectionLabel
+import com.expensetracker.app.ui.theme.Corners
 import com.expensetracker.app.ui.theme.PrimaryButtonHeight
 import com.expensetracker.app.ui.onboarding.HowToVerifyDialog
 import kotlinx.coroutines.launch
@@ -234,7 +234,7 @@ fun SettingsScreen(container: AppContainer, onOpenExport: () -> Unit, onOpenRule
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(12.dp))
+                                .clip(Corners.Small)
                                 .selectable(selected = lang == language, role = Role.RadioButton) {
                                     showLanguagePicker = false
                                     if (lang != language) LanguageManager.set(context, lang)
@@ -284,7 +284,7 @@ private fun PrivacyCenter(trackingOn: Boolean, onHowTo: () -> Unit) {
     Column(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(22.dp))
+            .clip(Corners.Privacy)
             .background(cardColor)
             .padding(18.dp),
     ) {

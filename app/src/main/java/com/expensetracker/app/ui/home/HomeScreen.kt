@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.Add
@@ -33,8 +32,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -59,7 +56,9 @@ import com.expensetracker.app.ui.components.SpendingBars
 import com.expensetracker.app.ui.components.TransactionRow
 import com.expensetracker.app.ui.components.color
 import com.expensetracker.app.ui.theme.AmountStyle
+import com.expensetracker.app.ui.theme.Corners
 import com.expensetracker.app.ui.theme.HeroAmount
+import com.expensetracker.app.ui.theme.KharchaTheme
 import com.expensetracker.core.analytics.Bucket
 import com.expensetracker.core.analytics.Granularity
 import com.expensetracker.core.analytics.RangePreset
@@ -160,18 +159,18 @@ private fun SummaryCard(state: HomeUiState) {
         Modifier
             .padding(horizontal = 20.dp)
             .fillMaxWidth()
-            .clip(RoundedCornerShape(24.dp))
+            .clip(Corners.Hero)
             .background(MaterialTheme.colorScheme.primaryContainer)
             // The tint alone is about 1.1:1 against the page in light mode, so the app's most
             // important number sits on a barely-there slab. The border is what makes it an object.
-            .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(24.dp))
+            .border(1.dp, MaterialTheme.colorScheme.outline, Corners.Hero)
             .padding(22.dp),
     ) {
-        // Sage teal card: dark text for the amount, teal-tinted labels, darker amber for "up"
-        // so it stays readable on the light card.
+        // Sage teal card: dark text for the amount, teal-tinted labels, and changeUp (a darker
+        // amber than tertiary in light) for "up" so it stays readable on the card.
         val onHero = MaterialTheme.colorScheme.onSurface
         val heroMuted = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
-        val upColor = if (MaterialTheme.colorScheme.background.luminance() > 0.5f) Color(0xFFA5620F) else MaterialTheme.colorScheme.tertiary
+        val upColor = KharchaTheme.extendedColors.changeUp
         Text(title, color = heroMuted, style = MaterialTheme.typography.bodyMedium)
         Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(Money.format(state.summary.spentMinor), style = HeroAmount, color = onHero)
@@ -230,7 +229,7 @@ private fun ReviewBanner(count: Int, onClick: () -> Unit) {
         modifier = Modifier
             .padding(start = 20.dp, end = 20.dp, top = 16.dp)
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(Corners.Medium)
             .background(MaterialTheme.colorScheme.tertiaryContainer)
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 14.dp),
@@ -303,14 +302,14 @@ private fun CategoryCard(state: HomeUiState, onCategory: (Category) -> Unit) {
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(6.dp))
+                                .clip(Corners.ExtraSmall)
                                 // Each row navigates to a filtered list, so it needs the 48dp
                                 // minimum; at 14sp with 5dp padding it measured about 28dp.
                                 .heightIn(min = 48.dp)
                                 .clickable { onCategory(c.category) }
                                 .padding(vertical = 5.dp),
                         ) {
-                            Box(Modifier.size(10.dp).clip(RoundedCornerShape(3.dp)).background(c.category.color))
+                            Box(Modifier.size(10.dp).clip(Corners.Bar).background(c.category.color))
                             Text(c.category.displayName(), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f), maxLines = 1)
                             Text("${(c.share * 100).toInt()}%", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
                         }

@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
@@ -55,6 +54,7 @@ import com.expensetracker.app.ui.components.AppCard
 import com.expensetracker.app.ui.displayName
 import com.expensetracker.app.ui.components.SectionLabel
 import com.expensetracker.app.ui.components.formatDateTime
+import com.expensetracker.app.ui.theme.Corners
 import com.expensetracker.app.ui.theme.PrimaryButtonHeight
 import com.expensetracker.core.format.Money
 import com.expensetracker.core.model.TransactionType
@@ -152,7 +152,7 @@ private fun ReviewCard(tx: TransactionEntity) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 modifier = Modifier
-                    .clip(RoundedCornerShape(14.dp))
+                    .clip(Corners.Field)
                     .background(MaterialTheme.colorScheme.tertiaryContainer)
                     .padding(horizontal = 10.dp, vertical = 5.dp),
             ) {
@@ -175,7 +175,7 @@ private fun ReviewCard(tx: TransactionEntity) {
                 Box(
                     Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
+                        .clip(Corners.Field)
                         .background(MaterialTheme.colorScheme.surfaceVariant)
                         .padding(14.dp),
                 ) { Text(sms, fontFamily = FontFamily.Monospace, fontSize = 13.sp, lineHeight = 20.sp) }
